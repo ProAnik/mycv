@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Tanvir Hasan Anik | CV</title>
+<style>
+  /* Edit the content below; adjust these variables to change the design. */
+  :root {
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --panel: #f8fafc;
+    --link: #1d4ed8;
+    --margin: 11.5mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #dfe4ec;
+    color: var(--body);
+    font: 8.95pt/1.42 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: var(--margin);
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+    border-top: 3pt solid var(--accent);
+  }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1, h2, h3, strong, dt { color: var(--ink); }
+  h1 {
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 25pt;
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: 8.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    line-height: 1.2;
+    margin-bottom: 7.5pt;
+    display: flex;
+    align-items: center;
+    gap: 7pt;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line-soft);
+  }
+  h3 {
+    font-size: 9.9pt;
+    font-weight: 650;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+  a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  a:hover, a:focus-visible { text-decoration: underline; }
+
+  /* Header */
+  .header {
+    padding-bottom: 9.5pt;
+    border-bottom: 1.25px solid var(--ink);
+  }
+  .subtitle {
+    margin: 3.5pt 0 7pt;
+    font-size: 10.8pt;
+    font-weight: 550;
+    color: #1e293b;
+    letter-spacing: -0.008em;
+  }
+  .contact {
+    font-size: 8.6pt;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .contact + .contact { margin-top: 2pt; }
+  .contact span, .contact a { display: inline-block; }
+  .contact a { color: #1e3a8a; font-weight: 500; }
+  .sep { margin: 0 0.42em; color: #94a3b8; }
+
+  .header.running {
+    padding-bottom: 6.5pt;
+    border-bottom: 1px solid var(--line);
+    font-size: 8.6pt;
+  }
+  .header.running strong {
+    font-size: 9.4pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  section { margin-top: 11.5pt; }
+
+  /* Summary */
+  .header + section p {
+    font-size: 9.05pt;
+    line-height: 1.46;
+    color: #1e293b;
+  }
+
+  /* Grids */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7pt 11pt;
+  }
+
+  /* Engineering Highlights */
+  .highlights {
+    padding: 8.5pt 10pt 9pt;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid var(--line-soft);
+    border-left: 2.5pt solid var(--accent);
+    border-radius: 4pt;
+  }
+  .highlights h2 {
+    font-size: 8pt;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 6pt;
+  }
+  .highlights h2::after { display: none; }
+  .highlights .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-inline: -9pt;
+  }
+  .highlights article {
+    padding-inline: 9pt;
+    font-size: 8.55pt;
+    line-height: 1.38;
+  }
+  .highlights article h3 {
+    font-size: 9.15pt;
+    color: var(--ink);
+  }
+  .highlights article + article { border-left: 1px solid var(--line); }
+  .highlights p, .project p, .credential p { margin-top: 2.5pt; }
+
+  /* Dated rows & metadata */
+  .dated, .running, .footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8pt;
+  }
+  .dated span {
+    flex-shrink: 0;
+    color: #1e3a8a;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 0.8pt 5.5pt;
+    border-radius: 99px;
+    font-size: 8pt;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .context {
+    color: var(--muted);
+    font-size: 8.65pt;
+    margin-top: 1.5pt;
+  }
+  .context strong {
+    color: #1e293b;
+    font-weight: 650;
+  }
+  .stack {
+    margin-top: 5pt !important;
+    padding-top: 4pt;
+    border-top: 1px dashed var(--line-soft);
+    color: #1e40af;
+    font-size: 8.1pt;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* Experience Jobs */
+  .job {
+    padding-left: 8.5pt;
+    border-left: 1.5px solid var(--line-soft);
+  }
+  .job + .job { margin-top: 9.5pt; }
+  .job ul {
+    padding-left: 12pt;
+    margin-top: 4pt;
+  }
+  .job li {
+    padding-left: 1pt;
+  }
+  .job li + li { margin-top: 2.4pt; }
+  li::marker { color: var(--accent); }
+
+  /* Selected Projects Cards */
+  .project {
+    padding: 6.5pt 8.5pt;
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 4.5pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .project h3 {
+    font-size: 9.35pt;
+    color: var(--ink);
+  }
+  .project .stack {
+    margin-top: auto !important;
+  }
+
+  /* Skills */
+  .skills {
+    display: grid;
+    grid-template-columns: 98pt 1fr;
+    gap: 0 10pt;
+    border-top: 1px solid var(--line-soft);
+  }
+  .skills dt, .skills dd {
+    padding: 3.2pt 0;
+    border-bottom: 1px solid var(--line-soft);
+    line-height: 1.36;
+  }
+  .skills dt {
+    font-size: 8.65pt;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .skills dd {
+    font-size: 8.65pt;
+    color: var(--body);
+  }
+
+  /* Credentials */
+  .credential + .credential {
+    margin-top: 5.5pt;
+    padding-top: 5.5pt;
+    border-top: 1px solid #f1f5f9;
+  }
+  .credential h3 {
+    font-size: 9.25pt;
+  }
+
+  /* Footer */
+  .running, .footer {
+    color: var(--muted);
+    font-size: 8.1pt;
+  }
+  .footer {
+    margin-top: auto;
+    padding-top: 7pt;
+    border-top: 1px solid var(--line-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media screen and (max-width: 800px) {
+    .sheet { width: 100%; min-height: auto; margin: 0 auto 12px; padding: 20px; }
+    .footer { margin-top: 14pt; }
+  }
+  @media screen and (max-width: 540px) {
+    .grid, .highlights .grid, .skills { grid-template-columns: 1fr; }
+    .highlights .grid { margin-inline: 0; }
+    .highlights article { padding-inline: 0; }
+    .highlights article + article { border-left: 0; border-top: 1px solid var(--line); margin-top: 8pt; padding-top: 8pt; }
+    .skills dt { border-bottom: 0; padding-bottom: 1pt; }
+    .skills dd { padding-top: 0; }
+    .dated, .running { flex-wrap: wrap; gap: 2pt 8pt; }
+  }
+  @page { size: A4; margin: 10.5mm 11.5mm; }
+  @media print {
+    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sheet {
+      width: auto;
+      min-height: 275mm;
+      margin: 0;
+      padding: 6pt 0 0;
+      box-shadow: none;
+    }
+    .sheet + .sheet { break-before: page; }
+    .sheet + .sheet section { margin-top: 9.5pt; }
+    h2, h3 { break-after: avoid; }
+    li, .project, .credential, .highlights { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- Page 1 -->
+  <div class="sheet">
+    <header class="header">
+      <h1>Md. Tanvir Hasan Anik</h1>
+      <p class="subtitle">Full-Stack &amp; DevOps Engineer · Cloud Infrastructure &amp; Backend Systems</p>
+      <p class="contact"><span>Dhaka, Bangladesh</span><span class="sep">·</span><span>Open to remote &amp; relocation</span><span class="sep">·</span><a href="tel:+8801887454489">+880 1887 454489</a><span class="sep">·</span><a href="mailto:tanviranikcs@gmail.com">tanviranikcs@gmail.com</a></p>
+      <p class="contact"><a href="https://tanviranik.com/">tanviranik.com</a><span class="sep">·</span><a href="https://github.com/ProAnik">github.com/ProAnik</a><span class="sep">·</span><a href="https://www.linkedin.com/in/md-tanvir-hasan-anik-8711551ba">linkedin.com/in/md-tanvir-hasan-anik</a></p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Full-stack and DevOps engineer who builds CRM platforms and APIs for national government services. Integrates Facebook webhooks via the Meta Graph API for real-time lead capture. Designs AWS infrastructure with Terraform and Terragrunt, automates releases and operates production systems. Leads engineering teams through architecture reviews, delivery and production support.</p>
+    </section>
+
+    <section class="highlights">
+      <h2>Engineering Highlights</h2>
+      <div class="grid">
+        <article>
+          <h3>Cloud Infrastructure</h3>
+          <p>Designed and operated multi-account AWS environments. Managed VPC networking and access with IAM and Okta. Also worked with Microsoft Azure and Google Cloud (GCP).</p>
+        </article>
+        <article>
+          <h3>Full-Stack Delivery</h3>
+          <p>Built CRM platforms and government APIs. Integrated Facebook lead capture via the Meta Graph API. Stack includes Laravel, FastAPI, .NET, React, Next.js and Vue.js.</p>
+        </article>
+        <article>
+          <h3>DevOps</h3>
+          <p>Provisioned AWS with Terraform and Terragrunt. Automated zero-downtime releases and rollbacks with CI/CD. Monitored production.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <article class="job">
+        <div class="dated"><h3>Full Stack Developer — CRM Platforms &amp; Cloud Delivery</h3><span>2025 – Present</span></div>
+        <p class="context"><strong>BHE Uni</strong> · University admissions CRM, lead lifecycle and enrollment infrastructure</p>
+        <ul>
+          <li>Built and delivered the <a href="https://tarekassociates.co.uk/">Tarek Associates</a> CRM, owning the Laravel backend and React frontend.</li>
+          <li>Automated Linux releases with GitHub Actions, Docker, Nginx and TLS renewal. Enabled zero-downtime deployments and one-step rollbacks.</li>
+          <li>Scaled lead ingestion for peak admissions periods using Laravel Horizon queue workers, scheduled daemons, Redis caching and query indexing.</li>
+          <li>Engineered idempotent Meta Graph API webhook listeners for real-time lead capture, plus applicant-scoring rules and CRM modules (FastAPI, Laravel, Next.js, React) with role-based access control and audit trails.</li>
+          <li>Protected transcripts and identity records with encrypted S3 storage and short-lived presigned URLs.</li>
+          <li>Shipped <a href="https://bheuni.uk/">bheuni.uk</a>, <a href="https://ambassador.bheuni.uk/">ambassador.bheuni.uk</a>, <a href="https://bheuni.io/">bheuni.io</a> and <a href="https://bangladesh247.com/">bangladesh247.com</a>. Lead Agile sprints and review code for the engineering team.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="dated"><h3>Program Manager / Senior Software Engineer</h3><span>2022 – 2025</span></div>
+        <p class="context"><strong>D2Soft Intelligence</strong> · Cloud infrastructure, distributed backends, enterprise &amp; aerospace software</p>
+        <ul>
+          <li>Provisioned multi-tier AWS environments with Terraform and Terragrunt, covering VPC, EC2 and IAM. Managed container images and build artifacts in JFrog Artifactory.</li>
+          <li>Designed VPC topologies with public/private subnets, NAT gateways, Route 53 and cross-VPC peering; moved credentials into Secrets Manager and provisioned isolated AWS WorkSpaces for developers.</li>
+          <li>Ran self-hosted MongoDB replica sets on EC2 across multiple Availability Zones with automatic primary failover, scheduled EBS snapshots and private-subnet isolation.</li>
+          <li>Instrumented production with Datadog APM, Prometheus, Grafana and CloudWatch. Hardened Linux hosts with PAM, iptables/UFW, Nginx/Apache and strongSwan site-to-site IPsec tunnels.</li>
+          <li>Built Laravel backend services and Next.js frontend applications for <a href="https://bakome.com/">bakome.com</a>, a US food-delivery marketplace; ran Kubernetes clusters with Helm-packaged releases deployed through GitLab CI/CD pipelines.</li>
+          <li>Delivered C++ compute modules for government aerospace contracts. Led engineering teams, architecture reviews, sprint planning, client delivery and technical hiring.</li>
+        </ul>
+      </article>
+    </section>
+    <footer class="footer"><span>Md. Tanvir Hasan Anik</span><span>Page 1 of 2</span></footer>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="sheet">
+    <header class="header running">
+      <strong>Md. Tanvir Hasan Anik</strong>
+      <span><a href="mailto:tanviranikcs@gmail.com">tanviranikcs@gmail.com</a> · <a href="https://tanviranik.com/">tanviranik.com</a></span>
+    </header>
+
+    <section>
+      <h2>Experience (continued)</h2>
+      <article class="job">
+        <div class="dated"><h3>Web Developer — Government &amp; Public Sector Systems</h3><span>2021 – 2022</span></div>
+        <p class="context"><strong>Bangla Puzzle Limited</strong> · National e-commerce, public health reporting and enterprise web platforms</p>
+        <ul>
+          <li>Built the core e-commerce REST API for <a href="https://sadai.gov.bd/">sadai.gov.bd</a> (Department of Agricultural Marketing, Ministry of Agriculture), connecting farmers, wholesalers and consumers across the web and two Android apps (Sadai, Sadai Uddokta).</li>
+          <li>Developed the backend for the Directorate General of Family Planning's field-monitoring platform (Ministry of Health &amp; Family Welfare), used by field officers in all eight divisions of Bangladesh.</li>
+          <li>Integrated bKash and SSLCommerz payments with signed webhook verification, ledger reconciliation and automated receipts across Laravel, Vue.js and React apps.</li>
+          <li>Administered Linux production hosting: Nginx/Apache reverse proxies, cron scheduling, SSL certificates and zero-downtime releases.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <article class="project">
+          <h3>EduTech &amp; Admissions Platforms</h3>
+          <p>Shipped <a href="https://bheuni.io/">bheuni.io</a> and <a href="https://bheuni.uk/">bheuni.uk</a>. Owned end-to-end technical delivery for <a href="https://tarekassociates.co.uk/">tarekassociates.co.uk</a>, including its CRM and all custom functionality. Built Meta Graph API webhooks for real-time Facebook lead capture.</p>
+        </article>
+        <article class="project">
+          <h3>Gaming Platforms &amp; Pixel Streaming</h3>
+          <p>Built gaming platform backends for Unity game developers. Developed the web backend and UI for an Unreal Engine Pixel Streaming project.</p>
+        </article>
+        <article class="project">
+          <h3>Multi-App Delivery Platform</h3>
+          <p class="context">US marketplace · Maryland, Washington DC, Virginia</p>
+          <p>Laravel backend and Next.js frontend for <a href="https://bakome.com/">bakome.com</a>, a regional food-delivery marketplace running on Kubernetes with Helm releases shipped through GitLab CI/CD.</p>
+          <p class="stack">Laravel · Next.js · Kubernetes · Helm · GitLab CI/CD</p>
+        </article>
+        <article class="project">
+          <h3>Multi-VPC AWS &amp; MongoDB Platform</h3>
+          <p class="context">Cloud infrastructure · Infrastructure as Code</p>
+          <p>Terraform/Terragrunt modules that provision multiple VPC environments, with multi-AZ MongoDB replica sets on EC2 monitored by Datadog and CloudWatch.</p>
+          <p class="stack">Terraform · Terragrunt · MongoDB · Datadog</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Cloud &amp; IaC</dt>
+        <dd>AWS (EC2, VPC, IAM, Route 53, RDS, S3, Secrets Manager, WorkSpaces, CloudWatch), Google Cloud (GCP), Microsoft Azure, Terraform, Terragrunt, Docker, Kubernetes, Helm, GitHub Actions, GitLab CI/CD, JFrog Artifactory</dd>
+        <dt>Linux &amp; Networking</dt>
+        <dd>Ubuntu, Debian, RHEL administration; PAM; iptables / UFW; strongSwan IPsec VPN; Nginx; Apache; Supervisor; SSL/TLS; VPC design</dd>
+        <dt>Identity &amp; Access</dt>
+        <dd>Multi-account AWS administration; Okta groups, roles and permissions; AWS IAM; role-based access control</dd>
+        <dt>Languages &amp; APIs</dt>
+        <dd>Python (FastAPI), C# (ASP.NET Core), PHP (Laravel), C++, TypeScript / Node.js, Bash; REST, gRPC, WebSockets; React, Next.js, Vue.js</dd>
+        <dt>Data &amp; Observability</dt>
+        <dd>MongoDB (replica sets), PostgreSQL, MySQL, MSSQL, Redis; Datadog APM &amp; tracing, Prometheus, Grafana, CloudWatch; Databricks</dd>
+      </dl>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2>Education</h2>
+        <article class="credential">
+          <div class="dated"><h3>M.Sc. in Computer Science</h3><span>2024 – Present</span></div>
+          <p class="context">Jahangirnagar University · Research: AI applications in medical science</p>
+        </article>
+        <article class="credential">
+          <div class="dated"><h3>B.Sc. in Computer Science &amp; Engineering</h3><span>2017 – 2020</span></div>
+          <p class="context">Daffodil International University · Distributed systems, networks, operating systems</p>
+        </article>
+      </section>
+      <section>
+        <h2>Training &amp; Languages</h2>
+        <article class="credential">
+          <h3>Network &amp; Linux System Administration</h3>
+          <p class="context">Genuity Training · IPsec VPNs, firewalls, routing, access control</p>
+        </article>
+        <article class="credential">
+          <h3>Engineering Practices</h3>
+          <p class="context">Agile/Scrum, code review and technical hiring. Jira, Git and Postman.</p>
+        </article>
+        <article class="credential">
+          <h3>Languages</h3>
+          <p class="context">Bengali (native), English (professional working proficiency)</p>
+        </article>
+      </section>
+    </div>
+    <footer class="footer"><span>Md. Tanvir Hasan Anik</span><span>Page 2 of 2</span></footer>
+  </div>
+</main>
+</body>
+</html>
