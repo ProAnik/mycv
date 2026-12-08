@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Tanvir Hasan Anik | CV</title>
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --night: #0b1626;         /* header band */
+    --night-2: #12233a;
+    --accent: #0f766e;        /* teal on light */
+    --accent-glow: #5eead4;   /* teal on dark */
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --soft: #94a3b8;
+    --line: #e2e8f0;
+    --side: #f3f6f9;
+    --pad-x: 12mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #d9dee5;
+    color: var(--body);
+    font: 8.6pt/1.46 "Avenir Next", "Avenir", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1, h2, h3, strong, dt { color: var(--ink); }
+  a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  .main a, .side a { color: var(--accent); font-weight: 600; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Page ---------- */
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(11, 22, 38, .18);
+  }
+
+  /* ---------- Hero (page 1) ---------- */
+  .hero {
+    position: relative;
+    background: radial-gradient(120% 140% at 100% 0%, #1a3350 0%, var(--night) 55%);
+    color: #e2e8f0;
+    padding: 11mm var(--pad-x) 9mm;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 8mm;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 2.2pt;
+    background: linear-gradient(90deg, var(--accent-glow) 0%, #38bdf8 45%, rgba(56, 189, 248, 0) 100%);
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 27pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+  }
+  .hero .subtitle { margin-top: 5pt; letter-spacing: .005em; }
+  .hero .subtitle span { display: block; }
+  .hero .subtitle .role { font-size: 11.5pt; font-weight: 600; color: #f8fafc; }
+  .hero .subtitle .focus { margin-top: 1pt; font-size: 9.6pt; font-weight: 500; color: var(--accent-glow); }
+  .hero .subtitle .hide { display: none; }
+  .hero .where {
+    margin-top: 7pt;
+    display: flex; flex-wrap: wrap; gap: 4pt 12pt;
+    font-size: 8.4pt;
+    color: #cbd5e1;
+  }
+  .contact { list-style: none; padding: 0; display: grid; gap: 3.2pt; font-size: 8.3pt; }
+  .contact li, .hero .where span { display: flex; align-items: center; gap: 6pt; }
+  .contact li { justify-content: flex-end; }
+  .contact a { color: #f1f5f9; }
+  .ico { width: 9pt; height: 9pt; flex: none; fill: none; stroke: var(--accent-glow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact li .ico { order: 2; }
+
+  /* ---------- Running header (page 2) ---------- */
+  .running {
+    position: relative;
+    background: var(--night);
+    color: #cbd5e1;
+    padding: 5.5mm var(--pad-x);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 8.3pt;
+  }
+  .running::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2pt;
+    background: linear-gradient(90deg, var(--accent-glow), #38bdf8 45%, rgba(56, 189, 248, 0));
+  }
+  .running strong { color: #fff; font-size: 11pt; font-weight: 700; letter-spacing: -.01em; }
+  .running a { color: #e2e8f0; }
+  .running .dot { color: var(--accent-glow); margin: 0 .5em; }
+
+  /* ---------- Two-column body ---------- */
+  .cols { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 64mm; min-height: 0; }
+  .main { padding: 7.5mm 8mm 0 var(--pad-x); }
+  .side { padding: 7.5mm var(--pad-x) 0 7mm; background: var(--side); border-left: 1px solid #e8edf2; }
+
+  section + section { margin-top: 12pt; }
+  h2 {
+    display: flex; align-items: center; gap: 7pt;
+    margin-bottom: 8pt;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  h2::before { content: ""; width: 14pt; height: 2.2pt; border-radius: 2pt; background: var(--accent); flex: none; }
+  .main h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h3 { font-size: 9.6pt; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+
+  .summary { font-size: 9pt; line-height: 1.55; color: #1e293b; }
+
+  /* ---------- Experience timeline ---------- */
+  .job { position: relative; padding-left: 13pt; }
+  .job + .job { margin-top: 11pt; }
+  .job::before {
+    content: ""; position: absolute; left: 0; top: 3pt;
+    width: 5.5pt; height: 5.5pt; border-radius: 50%;
+    background: #fff; border: 1.8pt solid var(--accent);
+  }
+  .job::after {
+    content: ""; position: absolute; left: 3.6pt; top: 12pt; bottom: -8pt;
+    width: 1px; background: var(--line);
+  }
+  .job:last-child::after { bottom: 0; }
+  .dated { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .dated span {
+    flex: none;
+    font-size: 7.9pt; font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .context { margin-top: 1.5pt; font-size: 8.3pt; color: var(--muted); }
+  .context strong { color: var(--ink); font-weight: 700; }
+  .job ul { list-style: none; padding: 0; margin-top: 5pt; }
+  .job li { position: relative; padding-left: 10pt; }
+  .job li + li { margin-top: 3pt; }
+  .job li::before {
+    content: ""; position: absolute; left: 1pt; top: .62em;
+    width: 3.6pt; height: 3.6pt; border-radius: 1pt;
+    background: var(--soft); transform: rotate(45deg);
+  }
+
+  /* ---------- Sidebar blocks ---------- */
+  .side { font-size: 8.2pt; line-height: 1.45; }
+  .hl + .hl { margin-top: 9pt; }
+  .hl h3 { display: flex; align-items: center; gap: 6pt; font-size: 9pt; }
+  .hl h3 b {
+    display: inline-grid; place-items: center;
+    width: 14pt; height: 14pt; border-radius: 4pt;
+    background: var(--night); color: var(--accent-glow);
+    font-size: 6.8pt; font-weight: 700; letter-spacing: .02em;
+  }
+  .hl p { margin-top: 3pt; }
+
+  .side .credential + .credential { margin-top: 10pt; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .trio .credential { padding: 0 9pt; }
+  .trio .credential:first-child { padding-left: 0; }
+  .trio .credential + .credential { border-left: 1px solid var(--line); }
+  .trio h3 { font-size: 8.9pt; }
+  .trio .context { margin-top: 3pt; font-size: 8pt; }
+  .hl + .hl { margin-top: 11pt; }
+  .side section + section { margin-top: 16pt; }
+  .side .dated { flex-direction: column; gap: 0; }
+  .side .credential h3 { font-size: 8.9pt; }
+  .side .context { font-size: 8pt; }
+
+  .skills dt {
+    font-size: 7.4pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .skills dd { margin-top: 2.5pt; color: var(--body); }
+  .skills dd + dt { margin-top: 9pt; padding-top: 9pt; border-top: 1px solid #e2e8f0; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt; }
+  .project {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 8pt 9pt 8pt 10pt;
+    border: 1px solid var(--line);
+    border-radius: 5pt;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    overflow: hidden;
+  }
+  .project::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2pt; background: var(--accent); }
+  .project h3 { font-size: 9.2pt; }
+  .project p { margin-top: 3pt; }
+  .project .context { margin-top: 1pt; font-size: 7.9pt; }
+  .stack { margin-top: auto !important; padding-top: 6pt; display: flex; flex-wrap: wrap; gap: 3pt; }
+  .stack span {
+    font-size: 7.1pt; font-weight: 600; color: #0b4f4a;
+    background: #e6f4f2; border-radius: 3pt; padding: .6pt 4.5pt;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 var(--pad-x);
+    height: 9mm;
+    border-top: 1px solid var(--line);
+    font-size: 7.6pt; color: var(--muted);
+    letter-spacing: .04em;
+  }
+  .footer b { color: var(--accent); font-weight: 600; }
+
+  /* ---------- Screen / print ---------- */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+  }
+  @media screen and (max-width: 820px) {
+    .sheet { width: 100%; height: auto; margin: 0 0 12px; }
+    .hero, .cols, .projects, .trio { grid-template-columns: 1fr; }
+    .trio .credential { padding: 0; }
+    .trio .credential + .credential { border-left: 0; margin-top: 8pt; }
+    .contact li { justify-content: flex-start; }
+    .contact li .ico { order: 0; }
+    .side { border-left: 0; padding-bottom: 8mm; }
+    .main { padding-bottom: 6mm; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></symbol>
+</svg>
+<main>
+  <!-- ================= Page 1 ================= -->
+  <div class="sheet">
+    <header class="hero">
+      <div>
+        <h1>Md. Tanvir Hasan Anik</h1>
+        <p class="subtitle"><span class="role">Full-Stack &amp; DevOps Engineer</span><span class="hide"> · </span><span class="focus">Cloud Infrastructure &amp; Backend Systems</span></p>
+        <p class="where">
+          <span><svg class="ico"><use href="#i-pin"/></svg>Dhaka, Bangladesh</span>
+          <span><svg class="ico"><use href="#i-plane"/></svg>Open to remote &amp; relocation</span>
+        </p>
+      </div>
+      <ul class="contact">
+        <li><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+8801887454489">+880 1887 454489</a></li>
+        <li><svg class="ico"><use href="#i-mail"/></svg><a href="mailto:tanviranikcs@gmail.com">tanviranikcs@gmail.com</a></li>
+        <li><svg class="ico"><use href="#i-globe"/></svg><a href="https://tanviranik.com/">tanviranik.com</a></li>
+        <li><svg class="ico"><use href="#i-code"/></svg><a href="https://github.com/ProAnik">github.com/ProAnik</a></li>
+        <li><svg class="ico"><use href="#i-in"/></svg><a href="https://www.linkedin.com/in/md-tanvir-hasan-anik-8711551ba">linkedin.com/in/md-tanvir-hasan-anik</a></li>
+      </ul>
+    </header>
+
+    <div class="cols">
+      <div class="main">
+        <section>
+          <h2>Summary</h2>
+          <p class="summary">Full-stack and DevOps engineer who builds CRM platforms and APIs for national government services. Integrates Facebook webhooks via the Meta Graph API for real-time lead capture. Designs AWS infrastructure with Terraform and Terragrunt, automates releases and operates production systems. Leads engineering teams through architecture reviews, delivery and production support.</p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <article class="job">
+            <div class="dated"><h3>Full Stack Developer — CRM Platforms &amp; Cloud Delivery</h3><span>2025 – Present</span></div>
+            <p class="context"><strong>BHE Uni</strong> · University admissions CRM, lead lifecycle and enrollment infrastructure</p>
+            <ul>
+              <li>Built and delivered the <a href="https://tarekassociates.co.uk/">Tarek Associates</a> CRM, owning the Laravel backend and React frontend.</li>
+              <li>Automated Linux releases with GitHub Actions, Docker, Nginx and TLS renewal. Enabled zero-downtime deployments and one-step rollbacks.</li>
+              <li>Scaled lead ingestion for peak admissions periods using Laravel Horizon queue workers, scheduled daemons, Redis caching and query indexing.</li>
+              <li>Engineered idempotent Meta Graph API webhook listeners for real-time lead capture, plus applicant-scoring rules and CRM modules (FastAPI, Laravel, Next.js, React) with role-based access control and audit trails.</li>
+              <li>Protected transcripts and identity records with encrypted S3 storage and short-lived presigned URLs.</li>
+              <li>Shipped <a href="https://bheuni.uk/">bheuni.uk</a>, <a href="https://ambassador.bheuni.uk/">ambassador.bheuni.uk</a>, <a href="https://bheuni.io/">bheuni.io</a> and <a href="https://bangladesh247.com/">bangladesh247.com</a>. Lead Agile sprints and review code for the engineering team.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="dated"><h3>Program Manager / Senior Software Engineer</h3><span>2022 – 2025</span></div>
+            <p class="context"><strong>D2Soft Intelligence</strong> · Cloud infrastructure, distributed backends, enterprise &amp; aerospace software</p>
+            <ul>
+              <li>Provisioned multi-tier AWS environments with Terraform and Terragrunt, covering VPC, EC2 and IAM. Managed container images and build artifacts in JFrog Artifactory.</li>
+              <li>Designed VPC topologies with public/private subnets, NAT gateways, Route 53 and cross-VPC peering; moved credentials into Secrets Manager and provisioned isolated AWS WorkSpaces for developers.</li>
+              <li>Ran self-hosted MongoDB replica sets on EC2 across multiple Availability Zones with automatic primary failover, scheduled EBS snapshots and private-subnet isolation.</li>
+              <li>Instrumented production with Datadog APM, Prometheus, Grafana and CloudWatch. Hardened Linux hosts with PAM, iptables/UFW, Nginx/Apache and strongSwan site-to-site IPsec tunnels.</li>
+              <li>Built Laravel backend services and Next.js frontend applications for <a href="https://bakome.com/">bakome.com</a>, a US food-delivery marketplace; ran Kubernetes clusters with Helm-packaged releases deployed through GitLab CI/CD pipelines.</li>
+              <li>Delivered C++ compute modules for government aerospace contracts. Led engineering teams, architecture reviews, sprint planning, client delivery and technical hiring.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section>
+          <h2>Engineering Highlights</h2>
+          <article class="hl">
+            <h3><b>01</b>Cloud Infrastructure</h3>
+            <p>Designed and operated multi-account AWS environments. Managed VPC networking and access with IAM and Okta. Also worked with Microsoft Azure and Google Cloud (GCP).</p>
+          </article>
+          <article class="hl">
+            <h3><b>02</b>Full-Stack Delivery</h3>
+            <p>Built CRM platforms and government APIs. Integrated Facebook lead capture via the Meta Graph API. Stack includes Laravel, FastAPI, .NET, React, Next.js and Vue.js.</p>
+          </article>
+          <article class="hl">
+            <h3><b>03</b>DevOps</h3>
+            <p>Provisioned AWS with Terraform and Terragrunt. Automated zero-downtime releases and rollbacks with CI/CD. Monitored production.</p>
+          </article>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <article class="credential">
+            <div class="dated"><h3>M.Sc. in Computer Science</h3><span>2024 – Present</span></div>
+            <p class="context">Jahangirnagar University · Research: AI applications in medical science</p>
+          </article>
+          <article class="credential">
+            <div class="dated"><h3>B.Sc. in Computer Science &amp; Engineering</h3><span>2017 – 2020</span></div>
+            <p class="context">Daffodil International University · Distributed systems, networks, operating systems</p>
+          </article>
+        </section>
+
+      </aside>
+    </div>
+    <footer class="footer"><span>Md. Tanvir Hasan Anik</span><span><b>01</b> / 02</span></footer>
+  </div>
+
+  <!-- ================= Page 2 ================= -->
+  <div class="sheet">
+    <header class="running">
+      <strong>Md. Tanvir Hasan Anik</strong>
+      <span><a href="mailto:tanviranikcs@gmail.com">tanviranikcs@gmail.com</a><span class="dot">·</span><a href="https://tanviranik.com/">tanviranik.com</a></span>
+    </header>
+
+    <div class="cols">
+      <div class="main">
+        <section>
+          <h2>Experience (continued)</h2>
+          <article class="job">
+            <div class="dated"><h3>Web Developer — Government &amp; Public Sector Systems</h3><span>2021 – 2022</span></div>
+            <p class="context"><strong>Bangla Puzzle Limited</strong> · National e-commerce, public health reporting and enterprise web platforms</p>
+            <ul>
+              <li>Built the core e-commerce REST API for <a href="https://sadai.gov.bd/">sadai.gov.bd</a> (Department of Agricultural Marketing, Ministry of Agriculture), connecting farmers, wholesalers and consumers across the web and two Android apps (Sadai, Sadai Uddokta).</li>
+              <li>Developed the backend for the Directorate General of Family Planning's field-monitoring platform (Ministry of Health &amp; Family Welfare), used by field officers in all eight divisions of Bangladesh.</li>
+              <li>Integrated bKash and SSLCommerz payments with signed webhook verification, ledger reconciliation and automated receipts across Laravel, Vue.js and React apps.</li>
+              <li>Administered Linux production hosting: Nginx/Apache reverse proxies, cron scheduling, SSL certificates and zero-downtime releases.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Selected Projects</h2>
+          <div class="projects">
+            <article class="project">
+              <h3>EduTech &amp; Admissions Platforms</h3>
+              <p>Shipped <a href="https://bheuni.io/">bheuni.io</a> and <a href="https://bheuni.uk/">bheuni.uk</a>. Owned end-to-end technical delivery for <a href="https://tarekassociates.co.uk/">tarekassociates.co.uk</a>, including its CRM and all custom functionality. Built Meta Graph API webhooks for real-time Facebook lead capture.</p>
+            </article>
+            <article class="project">
+              <h3>Gaming Platforms &amp; Pixel Streaming</h3>
+              <p>Built gaming platform backends for Unity game developers. Developed the web backend and UI for an Unreal Engine Pixel Streaming project.</p>
+            </article>
+            <article class="project">
+              <h3>Multi-App Delivery Platform</h3>
+              <p class="context">US marketplace · Maryland, Washington DC, Virginia</p>
+              <p>Laravel backend and Next.js frontend for <a href="https://bakome.com/">bakome.com</a>, a regional food-delivery marketplace running on Kubernetes with Helm releases shipped through GitLab CI/CD.</p>
+              <p class="stack"><span>Laravel</span><span>Next.js</span><span>Kubernetes</span><span>Helm</span><span>GitLab CI/CD</span></p>
+            </article>
+            <article class="project">
+              <h3>Multi-VPC AWS &amp; MongoDB Platform</h3>
+              <p class="context">Cloud infrastructure · Infrastructure as Code</p>
+              <p>Terraform/Terragrunt modules that provision multiple VPC environments, with multi-AZ MongoDB replica sets on EC2 monitored by Datadog and CloudWatch.</p>
+              <p class="stack"><span>Terraform</span><span>Terragrunt</span><span>MongoDB</span><span>Datadog</span></p>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>Training &amp; Languages</h2>
+          <div class="trio">
+            <article class="credential">
+              <h3>Network &amp; Linux System Administration</h3>
+              <p class="context">Genuity Training · IPsec VPNs, firewalls, routing, access control</p>
+            </article>
+            <article class="credential">
+              <h3>Engineering Practices</h3>
+              <p class="context">Agile/Scrum, code review and technical hiring. Jira, Git and Postman.</p>
+            </article>
+            <article class="credential">
+              <h3>Languages</h3>
+              <p class="context">Bengali (native), English (professional working proficiency)</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section>
+          <h2>Skills</h2>
+          <dl class="skills">
+            <dt>Cloud &amp; IaC</dt>
+            <dd>AWS (EC2, VPC, IAM, Route 53, RDS, S3, Secrets Manager, WorkSpaces, CloudWatch), Google Cloud (GCP), Microsoft Azure, Terraform, Terragrunt, Docker, Kubernetes, Helm, GitHub Actions, GitLab CI/CD, JFrog Artifactory</dd>
+            <dt>Linux &amp; Networking</dt>
+            <dd>Ubuntu, Debian, RHEL administration; PAM; iptables / UFW; strongSwan IPsec VPN; Nginx; Apache; Supervisor; SSL/TLS; VPC design</dd>
+            <dt>Identity &amp; Access</dt>
+            <dd>Multi-account AWS administration; Okta groups, roles and permissions; AWS IAM; role-based access control</dd>
+            <dt>Languages &amp; APIs</dt>
+            <dd>Python (FastAPI), C# (ASP.NET Core), PHP (Laravel), C++, TypeScript / Node.js, Bash; REST, gRPC, WebSockets; React, Next.js, Vue.js</dd>
+            <dt>Data &amp; Observability</dt>
+            <dd>MongoDB (replica sets), PostgreSQL, MySQL, MSSQL, Redis; Datadog APM &amp; tracing, Prometheus, Grafana, CloudWatch; Databricks</dd>
+          </dl>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer"><span>Md. Tanvir Hasan Anik</span><span><b>02</b> / 02</span></footer>
+  </div>
+</main>
+</body>
+</html>

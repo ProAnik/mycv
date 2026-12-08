@@ -7,22 +7,22 @@
 <style>
   /* Edit the content below; adjust these variables to change the design. */
   :root {
-    --ink: #0f172a;
-    --body: #334155;
-    --muted: #64748b;
-    --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --accent-border: #bfdbfe;
-    --line: #cbd5e1;
-    --line-soft: #e2e8f0;
-    --panel: #f8fafc;
-    --link: #1d4ed8;
+    --ink: #18181b;
+    --body: #3f3f46;
+    --muted: #71717a;
+    --accent: #1e293b;
+    --tag-bg: #f4f4f5;
+    --tag-text: #3f3f46;
+    --line: #d4d4d8;
+    --line-soft: #e4e4e7;
+    --panel: #fafafa;
+    --link: #1e4d7b;
     --margin: 11.5mm;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #dfe4ec;
+    background: #e4e4e7;
     color: var(--body);
     font: 8.95pt/1.42 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -36,8 +36,8 @@
     display: flex;
     flex-direction: column;
     background: #ffffff;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
-    border-top: 3pt solid var(--accent);
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.05);
+    border-top: 2.5pt solid var(--ink);
   }
   h1, h2, h3, p, ul, dl, dd { margin: 0; }
   h1, h2, h3, strong, dt { color: var(--ink); }
@@ -49,11 +49,11 @@
     letter-spacing: -0.03em;
   }
   h2 {
-    font-size: 8.6pt;
+    font-size: 8.5pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--accent);
+    letter-spacing: 0.1em;
+    color: var(--ink);
     line-height: 1.2;
     margin-bottom: 7.5pt;
     display: flex;
@@ -74,22 +74,24 @@
   }
   a {
     color: var(--link);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 77, 123, 0.28);
+    text-underline-offset: 1.8pt;
     font-weight: 500;
     overflow-wrap: anywhere;
   }
-  a:hover, a:focus-visible { text-decoration: underline; }
+  a:hover, a:focus-visible { text-decoration-color: var(--link); }
 
   /* Header */
   .header {
     padding-bottom: 9.5pt;
-    border-bottom: 1.25px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
   .subtitle {
     margin: 3.5pt 0 7pt;
     font-size: 10.8pt;
-    font-weight: 550;
-    color: #1e293b;
+    font-weight: 500;
+    color: #3f3f46;
     letter-spacing: -0.008em;
   }
   .contact {
@@ -99,8 +101,8 @@
   }
   .contact + .contact { margin-top: 2pt; }
   .contact span, .contact a { display: inline-block; }
-  .contact a { color: #1e3a8a; font-weight: 500; }
-  .sep { margin: 0 0.42em; color: #94a3b8; }
+  .contact a { color: #27272a; text-decoration-color: #d4d4d8; font-weight: 450; }
+  .sep { margin: 0 0.42em; color: #a1a1aa; }
 
   .header.running {
     padding-bottom: 6.5pt;
@@ -119,7 +121,7 @@
   .header + section p {
     font-size: 9.05pt;
     line-height: 1.46;
-    color: #1e293b;
+    color: #27272a;
   }
 
   /* Grids */
@@ -132,15 +134,15 @@
   /* Engineering Highlights */
   .highlights {
     padding: 8.5pt 10pt 9pt;
-    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    background: var(--panel);
     border: 1px solid var(--line-soft);
-    border-left: 2.5pt solid var(--accent);
-    border-radius: 4pt;
+    border-left: 2pt solid var(--ink);
+    border-radius: 3.5pt;
   }
   .highlights h2 {
-    font-size: 8pt;
+    font-size: 7.8pt;
     letter-spacing: 0.1em;
-    color: var(--accent);
+    color: var(--muted);
     margin-bottom: 6pt;
   }
   .highlights h2::after { display: none; }
@@ -170,13 +172,12 @@
   }
   .dated span {
     flex-shrink: 0;
-    color: #1e3a8a;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    padding: 0.8pt 5.5pt;
-    border-radius: 99px;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    padding: 1pt 5.5pt;
+    border-radius: 3pt;
     font-size: 8pt;
-    font-weight: 600;
+    font-weight: 550;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -186,16 +187,16 @@
     margin-top: 1.5pt;
   }
   .context strong {
-    color: #1e293b;
+    color: #27272a;
     font-weight: 650;
   }
   .stack {
     margin-top: 5pt !important;
     padding-top: 4pt;
-    border-top: 1px dashed var(--line-soft);
-    color: #1e40af;
-    font-size: 8.1pt;
-    font-weight: 600;
+    border-top: 1px solid var(--line-soft);
+    color: #52525b;
+    font-size: 8pt;
+    font-weight: 550;
     letter-spacing: 0.01em;
   }
 
@@ -213,7 +214,7 @@
     padding-left: 1pt;
   }
   .job li + li { margin-top: 2.4pt; }
-  li::marker { color: var(--accent); }
+  li::marker { color: #a1a1aa; }
 
   /* Selected Projects Cards */
   .project {
